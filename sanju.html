@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন, Gundia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        :root {
+            --bg-primary: #fcfaf6; /* Soft Cream / Off-White */
+            --bg-surface: #f3ede2;
+            --text-primary: #2c1517; /* Professional Deep Charcoal-Maroon */
+            --text-secondary: #523b39; /* Professional Muted Brown */
+            --accent-primary: #4a0e17; /* Refined Deep Maroon */
+            --accent-secondary: #6e1623;
+            --neon-blue: rgba(0, 168, 255, 0.75);
+            --blue-glow: 0 0 15px rgba(0, 168, 255, 0.5), 0 0 30px rgba(0, 168, 255, 0.3);
+            --border-maroon: rgba(107, 17, 30, 0.18);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(107, 17, 30, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 168, 255, 0.06) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FLOATING BACKGROUND ITEMS */
+        #floating-background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        .float-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px rgba(74, 14, 23, 0.15);
+            white-space: nowrap;
+        }
+
+        .neon-glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 168, 255, 0.1) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(115vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        /* INTRO ANIMATION SCREEN */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: #fcfaf6;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease;
+        }
+
+        .intro-container {
+            text-align: center;
+            background: rgba(252, 250, 246, 0.95);
+            padding: 45px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(59, 28, 30, 0.08);
+            border: 1px solid var(--border-maroon);
+            max-width: 520px;
+            width: 90%;
+        }
+
+        /* Cake Only (No Fire Emojis) */
+        .cake-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cake-body {
+            font-size: 90px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.06));
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            user-select: none;
+        }
+
+        .cake-body:hover {
+            transform: scale(1.05);
+        }
+
+        .wish-prompt {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .tap-btn {
+            background: var(--accent-primary);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(74, 14, 23, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .tap-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-secondary);
+        }
+
+        /* Wish Display Steps */
+        .wish-step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .wish-line-1 {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.85rem;
+            color: var(--text-primary);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .wish-line-2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 2.3rem;
+            color: var(--accent-primary);
+            margin-top: 10px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* EXPLORE BUTTON */
+        .explore-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(74, 14, 23, 0.3);
+            transition: all 0.35s ease;
+            margin-top: 25px;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 168, 255, 0.35);
+        }
+
+        /* MAIN CONTENT - CREAM CARD EFFECT */
+        #main-content {
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(252, 250, 246, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-maroon);
+            box-shadow: 0 15px 35px rgba(59, 28, 30, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+        }
+
+        .hero-title {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 3.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtext {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        /* Envelope Section */
+        .section-container {
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .envelope-wrapper {
+            text-align: center;
+            cursor: pointer;
+            padding: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--blue-glow);
+            border-color: rgba(0, 168, 255, 0.4);
+        }
+
+        .envelope-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .envelope-prompt {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        /* Photo Gallery Section */
+        .gallery-header {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin: 100px 0 40px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .photo-item {
+            padding: 24px;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        /* Blue Neon Border Glow on Hover */
+        .photo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px rgba(0, 168, 255, 0.4), 0 0 35px rgba(0, 168, 255, 0.2);
+            border-color: rgba(0, 168, 255, 0.8);
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .landscape-rotate {
+            transform: rotate(-90deg);
+        }
+
+        .caption {
+            margin-top: 18px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        /* Modal for Vintage Burnt-Edge Letter */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 10, 8, 0.7);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 620px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Burnt-edge parchment paper look matching reference image */
+        .vintage-paper {
+            background-color: #d7b78c;
+            background-image:
+                /* Subtle horizontal fold creases */
+                linear-gradient(180deg, transparent 0%, rgba(70, 40, 15, 0.08) 32%, rgba(255, 240, 210, 0.18) 33%, transparent 35%, transparent 65%, rgba(70, 40, 15, 0.08) 66%, rgba(255, 240, 210, 0.18) 67%, transparent 69%),
+                /* Aged parchment color gradient */
+                radial-gradient(ellipse at center, #ecd2a9 0%, #d4b284 65%, #a87b4a 92%, #5e3819 100%);
+            padding: 40px 34px 36px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            /* Burnt & charred edge shadow inside and out */
+            box-shadow:
+                inset 0 0 18px rgba(45, 20, 5, 0.85),
+                inset 0 0 42px rgba(95, 50, 15, 0.55),
+                0 18px 45px rgba(0, 0, 0, 0.65);
+            /* Organic jagged / torn paper edges */
+            border-radius: 4px 12px 6px 10px / 10px 4px 12px 6px;
+            border: 2px solid #3a1f0b;
+        }
+
+        .letter-scroll-area {
+            overflow-y: auto;
+            padding-right: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #5c3415 rgba(236, 210, 169, 0.4);
+        }
+
+        .letter-scroll-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter-scroll-area::-webkit-scrollbar-track {
+            background: rgba(92, 52, 21, 0.12);
+            border-radius: 10px;
+        }
+
+        .letter-scroll-area::-webkit-scrollbar-thumb {
+            background: #5c3415;
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(58, 31, 11, 0.85);
+            color: #f6e7cb;
+            border: 1px solid #d7b78c;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 20;
+        }
+
+        .close-btn:hover {
+            background: #2c1507;
+            transform: scale(1.08);
+        }
+
+        .letter-heading {
+            color: #2c1507;
+            font-family: 'Times New Roman', 'Hind Siliguri', serif;
+            font-style: italic;
+            font-size: 1.95rem;
+            margin-bottom: 18px;
+            font-weight: bold;
+            text-shadow: 0 1px 0 rgba(255, 240, 210, 0.4);
+        }
+
+        .letter-content {
+            font-family: 'Hind Siliguri', 'Times New Roman', serif;
+            font-size: 1.08rem;
+            line-height: 1.85;
+            color: #2b1408;
+            white-space: pre-line;
+            font-weight: 500;
+            text-shadow: 0 1px 0 rgba(255, 240, 210, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic green Neon + Wishes Background -->
+    <div id="floating-background">
+        <div class="neon-glow-circle" style="width: 300px; height: 300px; top: 10%; left: 5%;"></div>
+        <div class="neon-glow-circle" style="width: 250px; height: 250px; top: 60%; right: 10%;"></div>
+        <div class="neon-glow-circle" style="width: 180px; height: 180px; top: 35%; left: 75%;"></div>
+    </div>
+
+    <!-- INTRO ANIMATION SCREEN -->
+    <div id="intro-overlay">
+        <div class="intro-container">
+            <!-- Step 1: Cake Only -->
+            <div id="step-cake">
+                <div class="wish-prompt">Make a wish for your next days</div>
+                <div class="cake-wrapper">
+                    <div class="cake-body" onclick="blowAll()">🎂</div>
+                </div>
+                <button class="tap-btn" onclick="blowAll()">Click & Make a Wish ✨</button>
+            </div>
+
+            <!-- Step 2: Wishes -->
+            <div id="step-wish" class="wish-step">
+                <div class="wish-line-1">Happy Birthday my dear sister from another mother..🫶</div>
+                <div class="wish-line-2">Happy Birthday to you, Gundia!😁</div>
+                <button class="explore-btn" onclick="enterSite()">Click for surprise</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+        <div class="glass-card hero">
+            <h1 class="hero-title">Happy Birthday, Gundia</h1>
+        </div>
+
+        <!-- Envelope Letter Trigger -->
+        <div class="section-container">
+            <div class="glass-card envelope-wrapper" onclick="openLetter()">
+                <div class="envelope-icon">✉️</div>
+                <div class="envelope-prompt">📜 চিঠি পড়তে এখানে ক্লিক করুন</div>
+            </div>
+        </div>
+
+        <!-- Photo Gallery (With Blue Neon Glow & Full Captions) -->
+        <div class="section-container">
+            <h2 class="gallery-header">📸 আমাদের রঙিন স্মৃতির পাতা</h2>
+            
+            <div class="photo-grid">
+                <!-- PHOTO 1 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/qMv2vzqL/IMG-20261227-210712-804.jpg" alt="স্মৃতি ১" loading="lazy">
+                    </div>
+                    <div class="caption">২৪ সালে হঠাৎ আনপ্ল্যানড দেখাটা! সম্ভবত ছবিটা ২০২৪ সালের একদম লাস্টে দিয়ে তোলা—একদম আনএক্সপেক্টেড আনপ্ল্যানড একটা মিটআপ হয়ে গিয়েছিল আমাদের, তবে সময়টা খুবই ভালো কেটেছিল, অল্প কিছুক্ষণের আড্ডাটা, সেই লাইব্রেরিতে বসে কত দিন পর আড্ডা দিয়েছিলাম ওইদিন।</div>
+                </div>
+
+                <!-- PHOTO 2 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/KjphbnD4/IMG-20261227-210558-121.jpg" alt="স্মৃতি ২" loading="lazy">
+                    </div>
+                    <div class="caption">এই ছবির কথা তোর মনে আছে? এই ছবি যখন আমরা তুলতেছিলাম, তখন চারিপাশ থেকে সবাই আমাদের দিকে তাকিয়ে ছিল কিরকম ভাবে! একদম অকওয়ার্ড একটা সিচুয়েশন ছিল, তবে সময়টা খুব ভালো ছিল।</div>
+                </div>
+
+                <!-- PHOTO 3 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/xKJ0kVds/IMG-20261227-210537-557.jpg" alt="স্মৃতি ৩" class="landscape-rotate" loading="lazy">
+                    </div>
+                    <div class="caption">এভাবেই ছুটির টাইমটা আমরা এনজয় করতাম সবাই মিলে। কি সুন্দর ছিল আমাদের গ্রুপের সাথে একসাথে কাটানো দিনগুলো! কলেজ থেকে পুরো রাস্তার সবাই আমাদের দিকে তাকিয়ে থাকতো, কিন্তু আমাদের কথা থামতো না, আমাদের ঝগড়া-মারামারি ঠিকই চলতো।</div>
+                </div>
+
+                <!-- PHOTO 4 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/fYyZnb68/IMG-20261227-210502-068.jpg" alt="স্মৃতি ৪" class="landscape-rotate" loading="lazy">
+                    </div>
+                    <div class="caption">সম্ভবত আমাদের ফার্স্ট ইয়ারে থাকতে তোলা, যখন আমাদের নতুন নতুন গ্রুপটা তৈরি, সময়টা ভালোই ছিল।</div>
+                </div>
+
+                <!-- PHOTO 5 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/rRPVyxxR/IMG-20261227-210414-840.jpg" alt="স্মৃতি ৫" class="landscape-rotate" loading="lazy">
+                    </div>
+                    <div class="caption">এই যে সময়, যখন আমাদের সবার পরিচয় হলো—মূলত যখন সবার সাথে সবাই দেখা করলাম।</div>
+                </div>
+
+                <!-- PHOTO 6 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/Nd7JvKT7/file-00000000b4c482118619f28e5470e383.png" alt="স্মৃতি ৬" loading="lazy">
+                    </div>
+                    <div class="caption">এটাই সম্ভবত এই পর্যন্ত আমাদের সর্বশেষ মিটআপ। আল্লাহ জানে সামনে আর কোনোদিন দেখা হয় কিনা; যখনই আমি ছবিটা তুলছিলাম, বারবার মনে হচ্ছিল এটাই আমাদের একসাথে তোলা সর্বশেষ ছবি। তোর মনে আছে, আমি বারবার বলছিলাম যে এটাই জীবনের শেষ দেখা? আলহামদুলিল্লাহ তোর সাথে এরপরও যোগাযোগ আছে, দেখা হচ্ছে, কিন্তু আমরা সবাই আবার একত্র হতে পারব কিনা জানি না—কারণ প্রত্যেক মিটাপেই কেউ না কেউ মিসিং থাকেই।</div>
+                </div>
+
+                <!-- PHOTO 7 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/rGHr15b3/IMG-20260531-195549.jpg" alt="স্মৃতি ৭" loading="lazy">
+                    </div>
+                    <div class="caption">পুরা গ্যালারি ঘাটলাম এই ওয়েবসাইটটা বানানোর জন্য, কিন্তু তোর সাথে আমার সিঙ্গেল ছবি পাইলাম না পুরো কলেজ লাইফে। একটা ছবি যা-ই ছিল আমাদের বিদায় অনুষ্ঠানের দিন, ওটা এত বাজে যে দেওয়ার মতো না। এখন শেষমেশ তোর সাথে আমার সিঙ্গেল ছবি একটাই আছে, যা তোর বিয়ের দিন তুললাম। স্মরণীয় ছবি আমার জন্য।</div>
+                </div>
+
+                <!-- PHOTO 8 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/FbdX1Y3b/IMG-20261208-122334-1796723478157edit.jpg" alt="স্মৃতি ৮" loading="lazy">
+                    </div>
+                    <div class="caption">২০২৬-এর সম্ভাব্য শেষ মিটআপ ছিল এটা, আর খুবই স্মরণীয় একটা দিন। শহীদ মিনারে বসে অনেকক্ষণ আড্ডা হলো। তবে সাইফুল ভাইয়ের দোকান থেকে বের হওয়ার পর তোদের সেই এনজাইটির অবস্থা দেখে আমার এখনও হাসি পায়! সেদিন আমি যদি প্রথমে বের না হয়ে ওই দোকান থেকে "বু ক্যাফে"-তে না আসতাম, তাহলে দিনটাই মাটি হয়ে যেত, আর এত সুন্দর একটা টাইম স্পেন্ড করা হতো না।</div>
+                </div>
+
+                <!-- PHOTO 9 -->
+                <div class="glass-card photo-item">
+                    <div class="photo-wrapper">
+                        <img src="https://i.ibb.co.com/JWq7vNB4/IMG-20261228-123008-1796726153331edit.jpg" alt="স্মৃতি ৯" loading="lazy">
+                    </div>
+                    <div class="caption">দেখ, কত সুন্দর হলো ছবিগুলো! বু ক্যাফেতে আসার কারণে সুন্দর ঠান্ডা পরিবেশে আমরা দারুণ সময় কাটাতে পেরেছি। কিন্তু এই ছবিটা দেখার পর আমার মেজাজটাই খারাপ হয়ে গেছে—মুন্নির বাচ্চা নিজের দিকে ক্যামেরার ফোকাস রাখছে আর আমাদের চেহারা পুরো ব্লার হয়ে গেছে। ও যে এটা খেয়ালই করে নাই বা আমাদেরকে বলেও নাই! অথচ কী সুন্দর মতো ছবি তুলল, ওকে ক্লিয়ার বোঝা যায় কিন্তু আমাদের কিচ্ছু বোঝা যায় না।</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Vintage Letter -->
+        <div class="modal" id="letterModal">
+            <div class="modal-content">
+                <div class="vintage-paper">
+                    <button class="close-btn" onclick="closeLetter()">✕</button>
+                    <div class="letter-scroll-area">
+                        <div class="letter-heading">Dear Sanju</div>
+                        <div class="letter-content">তোকে নিয়ে বলতে গেলে অনেক কিছুই বলা যায় কিন্তু বলমুনা, আমার ইচ্ছা 😏।
+যাই হোক আজকের এই দিনে দোয়া করি আল্লাহ তোকে সবসময় খুশি রাখুক এবং তোর সামনের দিন গুলো ভালো কাটুক। আল্লাহ তোর সহায় হোক, তুই যাতে সকল কিছু সামলিয়ে নিতে পারছ লাইফে।
+
+দেখ সানজু, তুই অনেক স্ট্রং একটা মানুষ, হালকা জেট্টুক জানি ওই হিসাবেই বলতে পারি তোর উপর দিয়ে অনেক কিছু গেছে, এই সব সার্ভাইব করে তুই অনেক টা স্ট্রং হয়ে গেছস। হয়তো এটা ভালো ও আবার খারাপ ও একইসাথে। তবে আমি শুধু এট্টুক ই বলবো, দোয়া কর আল্লাহর কাছে আল্লাহ যাতে সব সহজ করে দেয়। 
+যাইহোক আজকেই এই দিনটা অন্তত একটু খুশি থাকি বইন, নিজের জন্যে হলেও আজকের দিনটা খুশি থাক।
+হিন্দিতে একটা শায়েরি আছে যে ঐটাই বলতে চাই তোকে " Muskurate bohot ho tum, kavi khus vi raha karo"
+
+যাইহোক লাস্টলি অনেক অনেক ধন্যবাদ তোকে, আমার ফ্রেন্ড হবার জন্যে, আমার পাশে থাকার জন্যে। আমি আজো তোর উপর কৃতজ্ঞ যে তুই যদি ওইদিন GST এর এক্সামের পর আমায় মেসেজ না করতি তাহলে হয়তো আমাদের ফ্রেন্ডশিপ টা হারিয়েই যেতো। এইযে এই দের বছরে এতো এতো স্মৃতি, এতো ফাইজলামি, মজা এগুলো কিছুই হোতোনা। স্পেশালি তোর বিয়েটাই আমার খাওয়া হতো না😭। কী আনেক্সপেক্টেড বিষয় দেখ, তোর বিয়ে এটেন্ড করবো এটা আমার কোনো চিন্তাও ছিলোনা। কিন্তু আলহামদুলিল্লাহ্ তোর বিয়ের স্মৃতি টাই আমার সবসময় মনে থাকবে। স্পেশালি আঙ্কেল, আণ্টি, নজির ভাইয়ার থেকে যে হসপিটালিটি টা পাইছি আমি তা ভুলার মতো না। আমার সবচেয়ে বেশি মনে থাকবে তোর রিসেপশনের দিন একসাথে যে আমরা আড্ডা টা দিলাম ঐটা, বেস্ট বেস্ট টাইম আমার জন্যে। কী পচানিটা দিছিলাম তোকে😁😁। আমার শুধু আফসোস লাগতেছিলো তোর জন্যে যে তুই আমারে মারতে চাইতেছিলি কিন্তু পারতেছিলিনা😁
+আহঃ কিজে একটা পৈশাচিক আনন্দ লাগছিলো রে😁🫶
+
+এমন এখন স্মৃতিচারণ করতে থাকলে শেষ হবেনা, এখন অনেক কিছুই মাথায় আসতেছে। যাই হোক শেষ করি শর্ট চিঠি। 
+দেখ প্রায় ৩ দিন সময় নিয়ে এই প্ল্যান করে এই ওয়েবসাইট টা বানালাম। এইটার জন্যে তো এবার ট্রিট টা দে বইন🥺🤌
+তোর থেকে এর আগের ও অনেক ট্রিট জমা আছে কিন্তু😒</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function blowAll() {
+            setTimeout(() => {
+                document.getElementById('step-cake').style.display = 'none';
+                document.getElementById('step-wish').style.display = 'flex';
+            }, 300);
+        }
+
+        function enterSite() {
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.display = 'none';
+            }, 1000);
+        }
+
+        // Floating background particles
+        const bgContainer = document.getElementById('floating-background');
+        const emojis = ['🎂', '🎉', '🎈', '🎁', '✨', '💖', '⭐'];
+        const wishes = ['Happy Birthday!', 'All the best!', 'Cheers to you!', 'Shine bright!', 'Best Friends Forever!'];
+
+        for (let i = 0; i < 25; i++) {
+            const item = document.createElement('div');
+            const isText = Math.random() > 0.6;
+            
+            if (isText) {
+                item.className = 'float-item float-text';
+                item.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+                item.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            } else {
+                item.className = 'float-item';
+                item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            }
+
+            item.style.left = Math.random() * 95 + 'vw';
+            item.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            item.style.animationDelay = (Math.random() * 5) + 's';
+            bgContainer.appendChild(item);
+        }
+
+        // Letter Modal Controls
+        function openLetter() {
+            document.getElementById('letterModal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('letterModal');
+            if (event.target == modal) {
+                closeLetter();
+            }
+        }
+    </script>
+
+</body>
+</html>
